@@ -39,9 +39,10 @@ export const SCREEN = { width: 672, height: 864 };
  */
 export const SPRITE_SOURCE_PX = 128;
 
-// The starfield is no longer a scrolling PNG tile: it is generated and
-// scrolled by `src/systems/starfield.js`, the 63-star hardware field, and its
-// speeds live there as `STARFIELD_SCROLL`.
+// The starfield is no longer a scrolling PNG tile: it is drawn from the
+// 05XX hardware's fixed 252-star table (63 per set, four sets, two lit at a
+// time) in `src/systems/starData.js`, scrolled by `src/systems/starfield.js`,
+// and its speeds live there as `STARFIELD_SCROLL`.
 
 /**
  * The pixel art, and how big each use of it is drawn.
@@ -49,8 +50,10 @@ export const SPRITE_SOURCE_PX = 128;
  * Every ship in the game -- the fighter, the fighter a boss takes, and the
  * three ranks of enemy -- is a 16 x 16 grid in `src/art/pixelArt.js` rather
  * than a PNG. `pixelSize` is screen pixels per art pixel, so the gameplay
- * sprites come out at 48px: a shade under the formation's 57px column spacing,
- * which is what keeps the assembled grid a grid rather than a solid block.
+ * sprites come out at 48px -- exactly the formation's 48px column pitch, as
+ * on the cabinet, where a 16px sprite sits on a 16px column; the art's own
+ * transparent margins are what keep the assembled grid a grid rather than a
+ * solid block.
  *
  * Each size is generated as its own texture at exactly its drawn size and used
  * at scale 1. Scaling a generated pixel texture would resample the pixels it

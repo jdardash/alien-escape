@@ -86,6 +86,10 @@ export class GameOverScene extends Phaser.Scene {
     applyCabinet(this, SCREEN);
     installArcadeFont(this);
 
+    // The name-entry music owns the whole WSG on the cabinet: whatever the
+    // board was still saying when the game ended is overwritten, not joined.
+    this.sound.stopAll();
+
     // The cabinet plays a different tune for taking first place than for taking
     // any other place on the board, and a third for not making it at all. With
     // two players it is the better of the two runs that decides which.

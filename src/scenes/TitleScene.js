@@ -93,6 +93,11 @@ export class TitleScene extends Phaser.Scene {
     this.starfield = setStarfieldScroll(createStarfield(), STARFIELD_SCROLL.title);
     this.starLayer = this.add.graphics();
 
+    // Entering attract resets the sound manager on the cabinet, so the results
+    // music does not keep running under the title -- the name-entry tune is a
+    // long piece and, left alone, it repeats under everything that follows.
+    this.sound.stopAll();
+
     // The attract screen has the theme under it, as the cabinet does -- unless
     // the operator has switched attract sound off, which is a real DIP. It is
     // stopped rather than left running when the game starts, so the opening

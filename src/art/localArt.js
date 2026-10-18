@@ -198,6 +198,15 @@ export function queueLocalArt(scene) {
   if (probed) return;
   probed = true;
 
+  // Local images are pixel art scaled well past 1x on screen; without NEAREST
+  // the default linear filter smears them. The generated textures already get
+  // this in `textures.js` -- loaded ones have to ask here.
+  scene.load.on('filecomplete', (key, type) => {
+    if (type === 'image' && key.startsWith(TEXTURE_PREFIX)) {
+      scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    }
+  });
+
   // Failures here are expected -- the whole point is that the directory is
   // usually absent -- so they must not reach the console as unhandled errors.
   scene.load.on('loaderror', (file) => {
