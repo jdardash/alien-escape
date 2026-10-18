@@ -228,6 +228,15 @@ two-phase enable). AT MOST one stream byte processed per frame:
 - `0x7E`: if bugs_flying != 0 -> set game_tmrs[0] = 2 and return (timers tick at
   2 Hz, so this is a ~1 s pause after the previous wave fully lands); else if
   game_tmrs[0] != 0 -> return; else advance cursor +1, wave counter +1.
+
+  > **Correction (2026-08-02, found while porting f_2916 for fidelity pass 6):**
+  > the game_tmrs[0] wait after the marker is CHALLENGE-STAGE ONLY. `l_2953`'s
+  > `jr nz,l_2944_attack_wave_start` (gg1-3.s:1682-1709) sends combat stages
+  > straight through the marker the moment bugs_flying reaches 0 — combat waves
+  > chain as soon as the sky is clear, with no inter-wave timer. The ~1 s
+  > land-all pause described above, and echoed in "Timing consequences" below
+  > and in gap 3 of section 6, applies only to the eight challenge rows (where
+  > the tick at 1 also reloads the per-wave hit tally).
 - path byte: if bit 7 clear and (frame_cnt & 7) != 0 -> return (no advance). Else
   find a free slot in **ds_bug_motion_que (12 slots x 0x14 bytes — a hard cap of 12
   simultaneously path-flying bugs)**, read the NEXT byte as object ID, launch,
