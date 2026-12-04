@@ -17,3 +17,15 @@ assets/local/
 # Local reference mirrors of ROM research repos (not redistributed)
 reference/
 test-results/
+
+# Environment, logs, OS junk
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+Thumbs.db
+dist/
+build/
+.venv/
+venv/
